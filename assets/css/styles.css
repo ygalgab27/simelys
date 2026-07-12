@@ -458,3 +458,64 @@ section, .proof, .newsletter, .pro-hero, .full-figure{transition:background .6s 
   background:radial-gradient(circle at 34% 28%,var(--champagne-clair),var(--champagne) 58%,var(--bronze));
   box-shadow:0 10px 22px -10px rgba(74,57,46,.55),inset 0 2px 8px rgba(255,255,255,.45),inset 0 -3px 8px rgba(74,57,46,.25)}
 .wax img{width:56%;filter:brightness(0) invert(1);opacity:.92}
+
+/* =========================================================
+   ANIMATIONS AUTOUR DE L'OISEAU
+   ========================================================= */
+@media (prefers-reduced-motion:no-preference){
+
+  /* A1 — Respiration du logo (header) */
+  .brand .emblem-img{animation:breathe 7s ease-in-out infinite;transform-origin:60% 70%}
+  @keyframes breathe{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.06) rotate(-2deg)}}
+
+  /* A2 — Battement / saut au survol du logo */
+  .brand:hover .emblem-img{animation:hop .6s ease}
+  @keyframes hop{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-7px) rotate(-7deg) scale(1.05)}60%{transform:translateY(0) rotate(4deg)}100%{transform:translateY(0) rotate(0)}}
+
+  /* B4 — L'oiseau se pose (hero) : vole puis se perche, puis respire */
+  .hero .emblem-img{animation:heroPerch 1.7s cubic-bezier(.16,.8,.24,1) both, breathe 7s ease-in-out 1.7s infinite}
+  @keyframes heroPerch{
+    0%{opacity:0;transform:translate(-95px,-78px) rotate(-24deg) scale(.66)}
+    55%{opacity:1;transform:translate(10px,10px) rotate(7deg) scale(1.05)}
+    100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+  }
+
+  /* B5 — Envol entre les sections (séparateurs) : arc plus ample */
+  @keyframes flyIn{
+    0%{opacity:0;transform:translate(-90px,34px) rotate(-20deg) scale(.7)}
+    45%{opacity:1;transform:translate(10px,-14px) rotate(8deg) scale(1.04)}
+    100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+  }
+
+  /* B6 — Perche au footer */
+  .site-footer .emblem-img{opacity:0}
+  .site-footer .emblem-img.perch{animation:footerPerch 1.4s cubic-bezier(.16,.8,.24,1) forwards}
+  @keyframes footerPerch{0%{opacity:0;transform:translate(-40px,-30px) rotate(-16deg) scale(.7)}60%{opacity:1;transform:translate(5px,4px) rotate(5deg) scale(1.03)}100%{opacity:1;transform:none}}
+
+  /* C8 — Le sceau qui s'imprime */
+  .wax{opacity:0}
+  .wax.stamp{animation:waxStamp .9s cubic-bezier(.2,1.4,.3,1) forwards}
+  @keyframes waxStamp{0%{opacity:0;transform:scale(1.5) rotate(-14deg)}55%{opacity:1;transform:scale(.9) rotate(4deg)}75%{transform:scale(1.05)}100%{opacity:1;transform:scale(1) rotate(0)}}
+
+  /* A3 — variante « encre » : révélation en balayage (utilisable au besoin) */
+  .ink-reveal{clip-path:inset(0 100% 0 0);animation:ink 1.4s ease .3s forwards}
+  @keyframes ink{to{clip-path:inset(0 0 0 0)}}
+}
+
+/* C7 — Oiseau qui s'envole vers le panier */
+.cart-bird{position:fixed;left:0;top:0;width:34px;height:auto;z-index:9999;pointer-events:none;will-change:transform,opacity}
+.cart-bird img{width:100%;display:block}
+
+/* D10 — Plume qui tombe */
+.feather{position:absolute;top:-8%;width:26px;height:auto;color:var(--champagne-clair);opacity:0;z-index:3;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .feather{animation:featherFall var(--dur,13s) linear var(--delay,2s) infinite}
+  @keyframes featherFall{
+    0%{opacity:0;transform:translate(0,-10%) rotate(0)}
+    8%{opacity:.85}
+    30%{transform:translate(26px,26vh) rotate(40deg)}
+    55%{transform:translate(-18px,52vh) rotate(-30deg)}
+    80%{transform:translate(22px,78vh) rotate(50deg);opacity:.7}
+    100%{opacity:0;transform:translate(-10px,108vh) rotate(-10deg)}
+  }
+}

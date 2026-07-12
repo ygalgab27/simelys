@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page introuvable — SIMELYS</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/simelys/assets/img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/simelys/assets/css/styles.css">
+<style>
+  .nf{min-height:100vh;display:grid;place-items:center;text-align:center;background:var(--ivoire);padding:2rem;overflow:hidden;position:relative}
+  .nf-bird{width:120px;margin:0 auto 1.5rem;position:relative;z-index:2}
+  .nf-bird img{width:100%;display:block;animation:bob 3s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-3deg)}}
+  .nf h1{font-family:var(--serif);font-size:clamp(4rem,16vw,9rem);color:var(--brun);line-height:1;margin:0}
+  .nf p{color:var(--muted);max-width:40ch;margin:1rem auto 2rem;font-size:1.1rem}
+  .nf .eyebrow{justify-content:center}
+  /* oiseau qui vole en fond */
+  .nf-fly{position:absolute;width:44px;opacity:.5;z-index:1;top:20%;left:-10%;color:var(--bronze);
+    animation:cross 16s linear infinite}
+  .nf-fly img{width:100%;display:block;animation:bob 1.6s ease-in-out infinite}
+  @keyframes cross{
+    0%{transform:translate(0,0) rotate(4deg)}
+    25%{transform:translate(40vw,18vh) rotate(-4deg)}
+    50%{transform:translate(85vw,-6vh) rotate(6deg)}
+    75%{transform:translate(60vw,24vh) rotate(-5deg)}
+    100%{transform:translate(120vw,4vh) rotate(4deg)}
+  }
+  @media (prefers-reduced-motion:reduce){ .nf-bird img,.nf-fly{animation:none} .nf-fly{display:none} }
+</style>
+</head>
+<body>
+<div class="nf">
+  <span class="nf-fly"><img src="/simelys/assets/img/emblem-bird.png" alt="" aria-hidden="true"></span>
+  <div>
+    <div class="nf-bird"><img src="/simelys/assets/img/emblem-bird.png" alt="SIMELYS"></div>
+    <p class="eyebrow">Erreur 404</p>
+    <h1>Envolée</h1>
+    <p>Cette page s'est envolée… Notre oiseau n'a rien trouvé ici. Revenons sur la branche.</p>
+    <a href="/simelys/" class="btn btn-primary">Retour à l'accueil</a>
+  </div>
+</div>
+</body>
+</html>

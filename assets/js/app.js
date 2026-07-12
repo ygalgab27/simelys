@@ -179,3 +179,58 @@
     }
   });
 })();
+
+/* ---------- Oiseau : révélations (footer perche + sceau qui s'imprime) ---------- */
+(function birdReveals(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(en=>en.forEach(x=>{
+    if(!x.isIntersecting) return;
+    if(x.target.matches('.wax')) x.target.classList.add('stamp');
+    if(x.target.matches('footer.site-footer')){ const e=x.target.querySelector('.emblem-img'); if(e) e.classList.add('perch'); }
+    io.unobserve(x.target);
+  }),{threshold:.35});
+  setTimeout(()=>document.querySelectorAll('.wax, footer.site-footer').forEach(el=>io.observe(el)),300);
+})();
+
+/* ---------- C7 : un oiseau s'envole du bouton vers le panier ---------- */
+(function cartFlight(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches || !Element.prototype.animate) return;
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-add]'); if(!b) return;
+    const dest=document.querySelector('.cart-count'); if(!dest) return;
+    const r1=b.getBoundingClientRect(), r2=dest.getBoundingClientRect();
+    const sx=r1.left+r1.width/2, sy=r1.top+r1.height/2, ex=r2.left+r2.width/2, ey=r2.top+r2.height/2;
+    const fly=document.createElement('div'); fly.className='cart-bird';
+    fly.innerHTML='<img src="assets/img/emblem-bird.png" alt="">'; document.body.appendChild(fly);
+    const midX=(sx+ex)/2, peak=Math.min(sy,ey)-150;
+    fly.animate([
+      {transform:`translate(${sx}px,${sy}px) translate(-50%,-50%) scale(.6) rotate(-12deg)`,opacity:1,offset:0},
+      {transform:`translate(${midX}px,${peak}px) translate(-50%,-50%) scale(1) rotate(10deg)`,opacity:1,offset:.5},
+      {transform:`translate(${ex}px,${ey}px) translate(-50%,-50%) scale(.14) rotate(0)`,opacity:.15,offset:1}
+    ],{duration:950,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>{ fly.remove();
+      dest.animate([{transform:'scale(1)'},{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:420,easing:'ease'}); };
+  });
+})();
+
+/* ---------- D10 : plumes qui tombent sur le hero ---------- */
+(function feathers(){
+  const hero=document.querySelector('.hero'); if(!hero) return;
+  const F='<svg viewBox="0 0 40 92" fill="currentColor" aria-hidden="true"><path d="M20 3 C31 26 31 58 22 87 C24 70 24 40 20 20 C16 40 16 70 18 87 C9 58 9 26 20 3Z"/><rect x="19.2" y="10" width="1.6" height="72" rx="1"/></svg>';
+  [{l:'18%',dur:'14s',delay:'2s'},{l:'72%',dur:'17s',delay:'8s'}].forEach(o=>{
+    const f=document.createElement('span'); f.className='feather';
+    f.style.left=o.l; f.style.setProperty('--dur',o.dur); f.style.setProperty('--delay',o.delay);
+    f.innerHTML=F; hero.appendChild(f);
+  });
+})();
+
+/* ---------- D11 : parallax d'envol (le hero réagit à la souris) ---------- */
+(function heroParallax(){
+  if(matchMedia('(pointer:coarse)').matches) return;
+  const hero=document.querySelector('.hero'); const inner=hero&&hero.querySelector('.hero-inner');
+  if(!inner) return;
+  hero.addEventListener('mousemove',e=>{ const r=hero.getBoundingClientRect();
+    const dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
+    inner.style.transform=`translate(${dx*16}px,${dy*11}px)`; });
+  hero.addEventListener('mouseleave',()=>{ inner.style.transform=''; });
+})();
