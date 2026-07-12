@@ -20,6 +20,16 @@
 </head>
 <body>
 
+<!-- ===== INTRO (pré-générique, 1x par session) ===== -->
+<div id="intro"><div><span class="ib"><img src="assets/img/emblem-bird.png" alt=""></span><div class="iw">Simelys</div></div></div>
+<script>
+(function(){var o=document.getElementById('intro');if(!o)return;
+if(sessionStorage.getItem('simIntro')){o.remove();return;}
+sessionStorage.setItem('simIntro','1');
+var r=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setTimeout(function(){o.classList.add('done');setTimeout(function(){o.remove();},1000);}, r?500:2300);})();
+</script>
+
 <!-- ===== HEADER ===== -->
 <div class="announce">Livraison offerte dès 80&nbsp;€ &nbsp;·&nbsp; <b>100/100 Yuka</b> &nbsp;·&nbsp; Formulé par un pharmacien &nbsp;·&nbsp; <b>Fabriqué en France</b></div>
 <header class="site-header">

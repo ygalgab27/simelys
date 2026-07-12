@@ -194,7 +194,8 @@
 })();
 
 /* ---------- C7 : un oiseau s'envole du bouton vers le panier ---------- */
-(function cartFlight(){
+(function cartFlight(){ return; // remplacé par le moteur organique
+
   if(matchMedia('(prefers-reduced-motion:reduce)').matches || !Element.prototype.animate) return;
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-add]'); if(!b) return;
@@ -233,4 +234,114 @@
     const dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
     inner.style.transform=`translate(${dx*16}px,${dy*11}px)`; });
   hero.addEventListener('mouseleave',()=>{ inner.style.transform=''; });
+})();
+
+/* =========================================================
+   MOTEUR DE VOL ORGANIQUE + 2e vague d'animations
+   ========================================================= */
+(function birdEngine(){
+  const REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const BIRD='assets/img/emblem-bird.png';
+  const canWAAPI=!!Element.prototype.animate;
+
+  // --- Moteur : fait voler un oiseau le long d'une courbe de Bézier ---
+  function fly({x0,y0,x1,y1,arc=140,dur=1000,size=30,onEnd,cream=false}){
+    if(REDUCE||!canWAAPI){ onEnd&&onEnd(); return; }
+    const el=document.createElement('div'); el.className='bird-fly'; el.style.width=size+'px';
+    el.innerHTML='<img class="bird-flap" src="'+BIRD+'" alt="">';
+    if(cream) el.querySelector('img').style.filter='brightness(0) invert(1)';
+    document.body.appendChild(el);
+    const mx=(x0+x1)/2,my=(y0+y1)/2, ang=Math.atan2(y1-y0,x1-x0);
+    const cx=mx+Math.cos(ang-Math.PI/2)*arc, cy=my+Math.sin(ang-Math.PI/2)*arc;
+    const N=32, frames=[]; let px=x0,py=y0;
+    for(let i=0;i<=N;i++){ const t=i/N;
+      const bx=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1, by=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y1;
+      const rot=Math.atan2(by-py,bx-px)*180/Math.PI*.5; px=bx; py=by;
+      frames.push({transform:`translate(${bx}px,${by}px) translate(-50%,-50%) rotate(${rot}deg)`, offset:t});
+    }
+    frames[0].opacity=0; frames[1].opacity=1; frames[N].opacity=.85;
+    el.animate(frames,{duration:dur,easing:'cubic-bezier(.42,.02,.34,1)'}).onfinish=()=>{ el.remove(); onEnd&&onEnd(); };
+  }
+
+  // --- C7/nid : « Ajouter » → l'oiseau s'envole vers le panier ---
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-add]'); if(!b) return;
+    const dest=document.querySelector('.cart-count'); if(!dest) return;
+    const r1=b.getBoundingClientRect(), r2=dest.getBoundingClientRect();
+    const ex=r2.left+r2.width/2, ey=r2.top+r2.height/2;
+    fly({x0:r1.left+r1.width/2,y0:r1.top+r1.height/2,x1:ex,y1:ey,arc:150,dur:950,size:32,onEnd:()=>{
+      const p=document.createElement('div'); p.className='nest-pulse'; p.style.left=ex+'px'; p.style.top=ey+'px';
+      p.style.animation='nestPulse .6s ease-out forwards'; document.body.appendChild(p); setTimeout(()=>p.remove(),650);
+      dest.animate&&dest.animate([{transform:'scale(1)'},{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:420,easing:'ease'});
+    }});
+  });
+
+  // --- Vol de transition : un oiseau traverse à l'arrivée sur la page ---
+  function crossing(){
+    const w=innerWidth,h=innerHeight;
+    fly({x0:-60,y0:h*0.28,x1:w+60,y1:h*0.16,arc:90,dur:1500,size:30,cream:false});
+  }
+
+  // --- Nuée : petite volée de temps en temps ---
+  function flock(){
+    const w=innerWidth,h=innerHeight,n=3+Math.floor(Math.random()*3);
+    for(let i=0;i<n;i++){ const y=h*(0.1+Math.random()*0.25);
+      setTimeout(()=>fly({x0:-50,y0:y,x1:w+50,y1:y-30-Math.random()*40,arc:60+Math.random()*40,dur:5200+Math.random()*1800,size:16+Math.random()*10}), i*260); }
+  }
+
+  // --- Barre de lecture = oiseau qui avance ---
+  (function readBird(){
+    if(REDUCE) return;
+    const el=document.createElement('div'); el.className='readbird';
+    el.innerHTML='<img src="'+BIRD+'" alt="" aria-hidden="true">'; document.body.appendChild(el);
+    let ticking=false;
+    function upd(){ const st=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+      const p=max>0?st/max:0; el.style.left=(p*innerWidth)+'px'; el.classList.toggle('show',p>0.05&&p<0.99); ticking=false; }
+    addEventListener('scroll',()=>{ if(!ticking){ requestAnimationFrame(upd); ticking=true; } },{passive:true}); upd();
+  })();
+
+  // --- Réveil au premier scroll ---
+  (function wake(){
+    if(REDUCE) return;
+    const once=()=>{ const e=document.querySelector('.hero .emblem-img'); if(e){ e.classList.add('ruffle'); } removeEventListener('scroll',once); };
+    addEventListener('scroll',once,{once:true,passive:true});
+  })();
+
+  // --- Messager : à l'inscription newsletter, l'oiseau s'envole ---
+  document.querySelectorAll('.news-form, .xform').forEach(form=>{
+    form.addEventListener('submit',e=>{ e.preventDefault();
+      const btn=form.querySelector('button')||form; const r=btn.getBoundingClientRect();
+      fly({x0:r.left+r.width/2,y0:r.top+r.height/2,x1:innerWidth+80,y1:-80,arc:180,dur:1400,size:30});
+      const t=document.querySelector('.toast')||(()=>{const d=document.createElement('div');d.className='toast';document.body.appendChild(d);return d;})();
+      t.textContent='Merci — à très vite ✦'; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600);
+    });
+  });
+
+  // --- Easter egg : 3 clics sur le logo → tour d'écran ---
+  (function egg(){
+    const brand=document.querySelector('.brand'); if(!brand) return; let c=0,tm;
+    brand.addEventListener('click',()=>{ c++; clearTimeout(tm); tm=setTimeout(()=>c=0,1400);
+      if(c>=3){ c=0; const w=innerWidth,h=innerHeight;
+        fly({x0:w*.5,y0:h*.2,x1:w*.5,y1:h*.2,arc:Math.min(w,h)*.42,dur:2600,size:40});
+        setTimeout(()=>fly({x0:-40,y0:h*.5,x1:w+40,y1:h*.4,arc:120,dur:2200,size:26}),300);
+      }
+    });
+  })();
+
+  // --- Golden hour : le soir, hero plus chaud ---
+  (function golden(){ const h=new Date().getHours(); if(h>=18||h<7) document.body.classList.add('golden'); })();
+
+  // --- Intro pré-générique (accueil, 1x par session) ---
+  (function intro(){ if(!REDUCE) setTimeout(crossing,900); return;
+    const isHome=/(\/|index\.html)$/.test(location.pathname);
+    if(!isHome || sessionStorage.getItem('simIntro')){ setTimeout(crossing,600); return; }
+    sessionStorage.setItem('simIntro','1');
+    const o=document.createElement('div'); o.id='intro';
+    o.innerHTML='<div><span class="ib"><img src="'+BIRD+'" alt=""></span><div class="iw">Simelys</div></div>';
+    document.body.appendChild(o);
+    setTimeout(()=>{ o.classList.add('done'); setTimeout(()=>o.remove(),1000); }, REDUCE?600:2300);
+  })();
+
+  // --- Nuée périodique + arrivée ---
+  if(!REDUCE){ setInterval(()=>{ if(scrollY < innerHeight*0.8) flock(); }, 32000); }
 })();
