@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- branch -->
+  <path d="M14 78 C40 74 74 72 106 68"/>
+  <path d="M96 70 l7 -5 M99 69 l6 1"/>
+  <path d="M70 72 l5 -6 M73 71 l6 -1"/>
+  <path d="M46 75 l4 -6 M49 74 l6 -1"/>
+  <!-- small leaves -->
+  <path d="M84 66 q6 -8 14 -7 q-4 8 -14 7 Z"/>
+  <path d="M58 68 q5 -8 13 -8 q-3 8 -13 8 Z"/>
+  <!-- bird body -->
+  <path d="M40 40 C40 28 50 21 61 22 C72 23 78 31 82 39 C86 47 92 49 99 47 C95 55 86 57 80 55 C82 62 80 70 74 74 C70 63 62 60 55 60 C46 60 39 54 37 46 C36 43 37 41 40 40 Z"/>
+  <!-- wing detail -->
+  <path d="M55 42 C62 40 70 42 76 47"/>
+  <path d="M53 48 C60 47 67 49 72 53"/>
+  <!-- head / beak -->
+  <path d="M40 40 C36 38 32 39 29 42 L38 44"/>
+  <!-- eye -->
+  <circle cx="46" cy="36" r="1.4" fill="currentColor" stroke="none"/>
+  <!-- tail -->
+  <path d="M74 74 C80 78 88 80 96 79 M74 74 C79 80 84 84 90 86"/>
+</svg>

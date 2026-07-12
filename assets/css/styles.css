@@ -1,0 +1,460 @@
+/* =========================================================
+   SIMELYS — Design System
+   Maison française de dermocosmétique
+   Palette & typographie d'après la charte graphique.
+   ========================================================= */
+
+:root{
+  /* Palette principale */
+  --ivoire:#F7F3EC;
+  --beige-lin:#E9DFCF;
+  --pierre:#D6C6B0;
+  --champagne:#C7A46A;
+  --champagne-clair:#D8BC8C;
+  --bronze:#8E6A45;
+  --brun:#4A392E;
+  --noir:#1E1B18;
+  /* Palette nature */
+  --olivier:#7E8560;
+  --sauge:#A7B39A;
+  --lavande:#9C8CA8;
+  --terre:#B47A58;
+  /* Fonctionnel */
+  --bg:var(--ivoire);
+  --surface:#FCFAF5;
+  --line:rgba(74,57,46,.16);
+  --line-gold:rgba(199,164,106,.45);
+  --text:var(--brun);
+  --muted:#7A6A5B;
+
+  --serif:"Cormorant Garamond","Canela",Georgia,"Times New Roman",serif;
+  --sans:"Inter","Neue Haas Grotesk","Helvetica Neue",Arial,sans-serif;
+
+  --maxw:1240px;
+  --gutter:clamp(20px,5vw,64px);
+  --radius:2px;
+  --shadow:0 24px 60px -30px rgba(74,57,46,.4);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ---------- Typographie ---------- */
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;letter-spacing:.01em}
+.display{font-size:clamp(2.6rem,6vw,5rem);font-weight:400;letter-spacing:.02em}
+h2{font-size:clamp(1.9rem,3.6vw,3rem);font-weight:400}
+h3{font-size:clamp(1.3rem,2.2vw,1.8rem)}
+p{margin:0 0 1em}
+.lede{font-size:1.12rem;color:var(--muted);max-width:60ch}
+
+.eyebrow{
+  font-family:var(--sans);
+  font-size:.72rem;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--bronze);
+  font-weight:500;
+  margin:0 0 1.2rem;
+}
+.script-sub{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--bronze)}
+
+/* logo wordmark */
+.wordmark{
+  font-family:var(--serif);
+  font-weight:500;
+  letter-spacing:.42em;
+  text-transform:uppercase;
+  line-height:1;
+  padding-left:.42em; /* compensate tracking */
+}
+
+/* small flower divider */
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--champagne);margin:1.4rem 0}
+.divider::before,.divider::after{content:"";height:1px;width:min(70px,12vw);background:var(--line-gold)}
+.divider span{font-size:.9rem}
+
+/* ---------- Boutons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.6em;
+  font-family:var(--sans);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+  padding:1.05em 2.1em;border:1px solid transparent;border-radius:var(--radius);
+  transition:.35s ease;
+}
+.btn-primary{background:var(--brun);color:var(--ivoire)}
+.btn-primary:hover{background:var(--noir)}
+.btn-ghost{background:transparent;color:var(--brun);border-color:var(--line-gold)}
+.btn-ghost:hover{background:var(--brun);color:var(--ivoire);border-color:var(--brun)}
+.btn-gold{background:var(--champagne);color:#fff}
+.btn-gold:hover{background:var(--bronze)}
+.link-underline{border-bottom:1px solid var(--line-gold);padding-bottom:2px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);transition:.3s}
+.link-underline:hover{color:var(--brun);border-color:var(--brun)}
+
+/* ---------- Layout ---------- */
+.container{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+section{padding-block:clamp(64px,9vw,130px)}
+.section-tight{padding-block:clamp(40px,6vw,80px)}
+.center{text-align:center}
+.stack>*+*{margin-top:1.1rem}
+
+/* ---------- Barre annonce ---------- */
+.announce{
+  background:var(--brun);color:var(--pierre);
+  font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;text-align:center;
+  padding:.7em 1em;
+}
+.announce b{color:var(--champagne-clair);font-weight:500}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(247,243,236,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:.9rem var(--gutter)}
+.nav-links{display:flex;gap:2rem;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+.nav-links a{color:var(--brun);padding:.4em 0;position:relative;opacity:.85;transition:.3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--champagne);transition:.3s}
+.nav-links a:hover{opacity:1}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;justify-content:flex-end;gap:1.4rem;align-items:center}
+.brand{display:flex;flex-direction:column;align-items:center;gap:.35rem;color:var(--brun)}
+.brand .emblem{width:34px;height:auto;color:var(--bronze)}
+.brand .wordmark{font-size:1.35rem}
+.icon-btn{display:inline-flex;align-items:center;gap:.4rem;background:none;border:0;color:var(--brun);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase}
+.cart-count{background:var(--champagne);color:#fff;border-radius:50%;min-width:18px;height:18px;display:inline-grid;place-items:center;font-size:.66rem}
+.burger{display:none;background:none;border:0;flex-direction:column;gap:5px;padding:6px}
+.burger span{width:22px;height:1.5px;background:var(--brun);display:block}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:clamp(560px,88vh,860px);display:grid;align-items:center;color:var(--ivoire);overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,27,24,.28),rgba(30,27,24,.05) 40%,rgba(30,27,24,.42))}
+.hero-inner{position:relative;text-align:center;width:100%;padding-block:60px}
+.hero .emblem{width:52px;color:#fff;margin:0 auto .8rem;opacity:.95}
+.hero .wordmark{font-size:clamp(2.4rem,6vw,4.4rem);color:#fff}
+.hero .tagline{font-family:var(--serif);font-size:clamp(1rem,1.8vw,1.35rem);letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-top:.6rem}
+.hero .actions{margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+.hero .btn-ghost:hover{background:#fff;color:var(--brun)}
+
+/* ---------- Bandeau preuves ---------- */
+.proof{background:var(--beige-lin);border-block:1px solid var(--line-gold)}
+.proof-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(1.5rem,5vw,4rem);text-align:center}
+.proof-item{display:flex;flex-direction:column;gap:.2rem;min-width:150px}
+.proof-item .k{font-family:var(--serif);font-size:1.5rem;color:var(--bronze)}
+.proof-item .l{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- Grille produits ---------- */
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(1.2rem,2.5vw,2.2rem)}
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  display:flex;flex-direction:column;overflow:hidden;transition:.4s ease;position:relative;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--line-gold)}
+.card-media{aspect-ratio:4/5;position:relative;display:grid;place-items:center;overflow:hidden}
+.card-media.tint{background:var(--tint,var(--beige-lin))}
+.card-media img{width:100%;height:100%;object-fit:cover}
+.card-emblem{width:64px;color:var(--bronze);opacity:.55}
+.card-badge{position:absolute;top:12px;left:12px;background:rgba(247,243,236,.9);color:var(--bronze);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;padding:.4em .7em;border-radius:99px}
+.card-body{padding:1.4rem 1.4rem 1.6rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.card-name{font-family:var(--serif);font-size:1.5rem;line-height:1}
+.card-sub{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card-desc{font-size:.9rem;color:var(--muted);margin:.3rem 0 .2rem}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:1rem}
+.price{font-family:var(--serif);font-size:1.4rem;color:var(--brun)}
+.add{background:var(--brun);color:var(--ivoire);border:0;padding:.7em 1.2em;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;border-radius:var(--radius);transition:.3s}
+.add:hover{background:var(--champagne)}
+
+/* ---------- Split feature ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(2rem,5vw,5rem)}
+.split.reverse .split-media{order:2}
+.split-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.split-body{max-width:46ch}
+
+/* ---------- Bandeau image pleine largeur ---------- */
+.full-figure{position:relative}
+.full-figure img{width:100%;max-height:88vh;object-fit:contain;background:var(--ivoire)}
+
+/* ---------- Piliers / valeurs ---------- */
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.2rem}
+.value{display:flex;flex-direction:column;gap:.5rem}
+.value .num{font-family:var(--serif);font-size:1.1rem;color:var(--champagne)}
+.value h3{font-size:1.15rem;text-transform:uppercase;letter-spacing:.08em;font-family:var(--sans);font-weight:600}
+.value p{font-size:.92rem;color:var(--muted);margin:0}
+
+/* ---------- Quote ---------- */
+.quote{text-align:center;max-width:38ch;margin-inline:auto}
+.quote p{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.4rem);font-style:italic;line-height:1.3;color:var(--brun)}
+
+/* ---------- Coffrets ---------- */
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem}
+.set{background:var(--surface);border:1px solid var(--line-gold);padding:2rem;display:flex;flex-direction:column;gap:.6rem}
+.set .tag{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--champagne)}
+.set h3{font-size:1.6rem}
+.set ul{list-style:none;padding:0;margin:.4rem 0;color:var(--muted);font-size:.9rem}
+.set ul li{padding:.25em 0;border-bottom:1px dashed var(--line)}
+.set .set-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:1rem}
+
+/* ---------- Diagnostic ---------- */
+.quiz{max-width:680px;margin-inline:auto}
+.quiz-card{background:var(--surface);border:1px solid var(--line-gold);padding:clamp(1.6rem,4vw,3rem)}
+.quiz-progress{height:2px;background:var(--line);margin-bottom:2rem}
+.quiz-progress span{display:block;height:100%;background:var(--champagne);width:0;transition:.4s}
+.quiz-options{display:grid;gap:.8rem;margin-top:1.6rem}
+.quiz-opt{display:flex;align-items:center;gap:1rem;padding:1.1em 1.3em;border:1px solid var(--line);background:var(--ivoire);text-align:left;transition:.25s;font-size:1rem;color:var(--brun)}
+.quiz-opt:hover{border-color:var(--champagne);background:#fff}
+.quiz-opt .dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--bronze);flex:none}
+.quiz-result{text-align:center}
+.quiz-result .routine{display:grid;gap:1rem;margin:1.6rem 0;text-align:left}
+.routine-item{display:flex;gap:1rem;align-items:center;padding:1rem;border:1px solid var(--line);background:var(--ivoire)}
+.routine-item .step{font-family:var(--serif);font-size:1.3rem;color:var(--champagne);min-width:2ch}
+
+/* ---------- Pro ---------- */
+.pro-hero{background:var(--brun);color:var(--ivoire)}
+.pro-hero .eyebrow{color:var(--champagne-clair)}
+.pro-hero .lede{color:var(--pierre)}
+.pro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.4rem}
+.pro-cell{border:1px solid var(--line-gold);padding:1.6rem;background:rgba(255,255,255,.03)}
+.pro-cell h3{color:#fff}
+.pro-cell p{color:var(--pierre);font-size:.9rem;margin:0}
+
+/* ---------- Newsletter ---------- */
+.newsletter{background:var(--beige-lin);text-align:center}
+.news-form{display:flex;gap:.6rem;max-width:460px;margin:1.4rem auto 0;flex-wrap:wrap;justify-content:center}
+.news-form input{flex:1;min-width:220px;padding:1em 1.2em;border:1px solid var(--line-gold);background:var(--ivoire);font-family:inherit;color:var(--brun)}
+.news-form input:focus{outline:none;border-color:var(--champagne)}
+
+/* ---------- Footer ---------- */
+.site-footer{background:var(--noir);color:var(--pierre);padding-block:clamp(48px,7vw,90px) 2rem}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem}
+.footer-brand .emblem{width:40px;color:var(--champagne)}
+.footer-brand .wordmark{font-size:1.4rem;color:var(--ivoire);margin:.6rem 0}
+.footer-brand p{color:#b7a893;font-size:.9rem;max-width:34ch}
+.footer-col h4{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--champagne-clair);font-weight:600;margin-bottom:1rem}
+.footer-col a{display:block;color:#b7a893;font-size:.9rem;padding:.28em 0;transition:.3s}
+.footer-col a:hover{color:var(--ivoire)}
+.footer-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid rgba(215,188,140,.2);margin-top:3rem;padding-top:1.6rem;font-size:.74rem;color:#8c7d6c;letter-spacing:.06em}
+
+/* ---------- Fil d'ariane / page head ---------- */
+.pagehead{background:var(--beige-lin);text-align:center;padding-block:clamp(48px,7vw,90px)}
+.breadcrumb{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+
+/* ---------- Fiche produit ---------- */
+.pdp{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.pdp-media{position:sticky;top:110px}
+.pdp-media img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pdp .price{font-size:1.8rem}
+.pill-row{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0}
+.pill{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);border:1px solid var(--line-gold);padding:.5em .9em;border-radius:99px}
+.accordion{border-top:1px solid var(--line);margin-top:2rem}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-head{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;padding:1.1em 0;font-family:var(--serif);font-size:1.15rem;color:var(--brun);text-align:left}
+.acc-body{max-height:0;overflow:hidden;transition:.4s;color:var(--muted);font-size:.94rem}
+.acc-item.open .acc-body{max-height:340px;padding-bottom:1.2em}
+.acc-head .chev{transition:.3s;color:var(--champagne)}
+.acc-item.open .chev{transform:rotate(45deg)}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120%);background:var(--brun);color:var(--ivoire);padding:1em 1.6em;font-size:.8rem;letter-spacing:.1em;z-index:200;transition:.4s;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:900px){
+  .split,.pdp{grid-template-columns:1fr}
+  .split.reverse .split-media{order:0}
+  .pdp-media{position:static}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .nav{grid-template-columns:auto 1fr auto}
+  .nav-links{position:fixed;inset:0 0 0 auto;width:min(80vw,320px);background:var(--ivoire);flex-direction:column;padding:6rem 2rem;transform:translateX(100%);transition:.4s;box-shadow:var(--shadow);z-index:80}
+  .nav.open .nav-links{transform:none}
+  .burger{display:flex}
+  .nav-right .label{display:none}
+  .footer-top{grid-template-columns:1fr}
+  .split.reverse .split-media{order:0}
+}
+
+/* =========================================================
+   AMÉLIORATIONS — curseur oiseau, fondus, images agrandies
+   (inspiration produits du site « Expérience »)
+   ========================================================= */
+
+/* ---- Curseur oiseau (desktop uniquement) ---- */
+@media (hover:hover) and (pointer:fine){
+  body{cursor:none}
+  a,button,.card,.add,summary,label{cursor:none}
+  input,textarea,select{cursor:text}
+}
+#birdcursor{position:fixed;top:0;left:0;width:36px;height:29px;z-index:9999;pointer-events:none;
+  transform:translate(-50%,-50%);color:var(--bronze);opacity:.92;
+  transition:transform .28s cubic-bezier(.16,.8,.24,1),color .3s,opacity .3s;will-change:left,top}
+#birdcursor svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 2px rgba(30,27,24,.25))}
+#birdcursor.hover{transform:translate(-50%,-50%) scale(1.6) rotate(-6deg);color:var(--champagne)}
+#birdcursor.down{transform:translate(-50%,-50%) scale(.85)}
+@media (hover:none),(pointer:coarse){#birdcursor{display:none}}
+
+/* ---- Fondus au scroll ---- */
+@media (prefers-reduced-motion:no-preference){
+  .fx{opacity:0;transform:translateY(36px);
+    transition:opacity 1.15s cubic-bezier(.16,.8,.24,1),transform 1.15s cubic-bezier(.16,.8,.24,1)}
+  .fx.in{opacity:1;transform:none}
+  .fx-1{transition-delay:.09s}.fx-2{transition-delay:.18s}.fx-3{transition-delay:.27s}
+}
+
+/* ---- Images agrandies / plus immersives ---- */
+.split{gap:clamp(2rem,5vw,6rem)}
+.split-media{overflow:hidden}
+.split-media img{aspect-ratio:3/4;min-height:clamp(380px,54vw,760px);transition:transform 1.6s cubic-bezier(.16,.8,.24,1)}
+.split:hover .split-media img{transform:scale(1.04)}
+.full-figure img{max-height:96vh}
+.full-figure--cover img{width:100%;height:clamp(480px,86vh,940px);object-fit:cover}
+
+/* ---- Cartes produit agrandies, façon site « Expérience » ---- */
+.products-grid{gap:clamp(1.4rem,2.5vw,2.6rem)}
+.card-media{aspect-ratio:3/4;overflow:hidden}
+.card-media img{transition:transform 1.4s cubic-bezier(.16,.8,.24,1)}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-emblem{width:86px}
+.card-name{font-size:1.7rem}
+.card-body{padding:1.6rem 1.5rem 1.8rem}
+
+/* =========================================================
+   PRODUITS EN SCROLL HORIZONTAL + IMAGES PLEINE LARGEUR
+   ========================================================= */
+
+/* ---- Produits : défilement horizontal ---- */
+.products-grid{
+  display:flex;grid-template-columns:none;
+  overflow-x:auto;overflow-y:visible;
+  gap:clamp(1.2rem,2vw,2rem);
+  scroll-snap-type:x proximity;
+  padding-bottom:1.6rem;
+  margin-inline:calc(var(--gutter)*-1);
+  padding-inline:var(--gutter);
+  scrollbar-width:thin;scrollbar-color:var(--champagne) transparent;
+  -webkit-overflow-scrolling:touch;cursor:grab;
+}
+.products-grid.dragging{cursor:grabbing;scroll-snap-type:none}
+.products-grid::-webkit-scrollbar{height:4px}
+.products-grid::-webkit-scrollbar-track{background:transparent}
+.products-grid::-webkit-scrollbar-thumb{background:var(--line-gold);border-radius:99px}
+.products-grid .card{flex:0 0 clamp(280px,30vw,400px);scroll-snap-align:start}
+.products-grid::after{content:"";flex:0 0 clamp(20px,5vw,64px)}
+.scroll-hint{display:flex;align-items:center;gap:.6rem;justify-content:flex-end;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);margin-bottom:1rem}
+.scroll-hint::after{content:"→";font-size:1rem;animation:hintMove 1.6s ease-in-out infinite}
+@keyframes hintMove{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+
+/* ---- Images de section en pleine largeur (bord à bord) ---- */
+.split{display:block}
+.split-media{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-bottom:clamp(2rem,4vw,3.4rem);overflow:hidden}
+.split-media img{width:100%;height:clamp(440px,78vh,900px);aspect-ratio:auto;min-height:0;object-fit:cover}
+.split.reverse .split-media{order:0}
+.split-body{max-width:64ch}
+.split:hover .split-media img{transform:scale(1.03)}
+
+/* full-figure : vraie pleine largeur en cover */
+.full-figure img{width:100%;max-height:none;height:clamp(460px,88vh,1000px);object-fit:cover}
+
+/* ---- Corrections ---- */
+/* Visuels composés (avec texte) : rester entiers, pleine largeur en 'contain' */
+.full-figure img{height:auto;max-height:96vh;object-fit:contain}
+/* Cartes produit du scroll : plus grandes */
+.products-grid .card{flex-basis:clamp(300px,42vw,560px)}
+/* Cadrage des photos pleine largeur */
+.split-media img{object-position:center}
+.split-media.pos-jar img{object-position:center 62%}
+.split-media.pos-face img{object-position:center 32%}
+
+/* =========================================================
+   ANNULE LE PLEINE LARGEUR + FONDS ÉPURÉS (transitions douces)
+   ========================================================= */
+
+/* Retour à une mise en page côte à côte, images contenues */
+.split{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(2rem,5vw,5.5rem)}
+.split-media{width:auto;max-width:none;margin:0;overflow:hidden;border:1px solid var(--line)}
+.split-media img{width:100%;height:auto;aspect-ratio:4/5;min-height:0;object-fit:cover}
+.split-media.pos-jar img{object-position:center 60%}
+.split-media.pos-face img{object-position:center 30%}
+.split.reverse .split-media{order:2}
+@media(max-width:900px){ .split{grid-template-columns:1fr} .split.reverse .split-media{order:0} }
+
+/* Visuels composés : contenus, non pleine hauteur */
+.full-figure img{height:auto;max-height:80vh;object-fit:contain}
+.full-figure{background:var(--ivoire);padding-block:clamp(30px,5vw,70px)}
+
+/* Fonds épurés : léger rythme tonal pour des transitions légères */
+section:has(.split){background:var(--surface)}
+section, .proof, .newsletter, .pro-hero, .full-figure{transition:background .6s ease}
+
+/* Oiseau réel (image) en remplacement du dessin SVG, quand présent */
+.emblem-img{height:auto;object-fit:contain;display:block}
+.brand .emblem-img{width:36px;margin:0 auto}
+.hero .emblem-img,.site-footer .emblem-img,#loader .emblem-img,.newsletter .emblem-img{
+  /* silhouette claire sur fonds sombres/photo */
+  filter:brightness(0) invert(1);opacity:.95}
+.newsletter .emblem-img{filter:none;opacity:1}
+
+/* =========================================================
+   CURSEUR : retour au curseur classique (natif)
+   ========================================================= */
+@media (hover:hover) and (pointer:fine){
+  body,a,button,.card,.add,summary,label,input,textarea,select{cursor:auto}
+  a,button,.add,.link-underline,.acc-head,.quiz-opt,summary,label,[data-add]{cursor:pointer}
+}
+#birdcursor{display:none !important}
+
+/* =========================================================
+   PRODUITS : défilement continu + agrandissement au survol
+   ========================================================= */
+.products-grid{scroll-snap-type:none}
+.products-grid .card{transition:transform .55s cubic-bezier(.16,.8,.24,1),box-shadow .55s ease,border-color .4s ease;transform-origin:center}
+.products-grid .card:hover{transform:scale(1.07);z-index:5;box-shadow:0 34px 80px -34px rgba(74,57,46,.55);border-color:var(--line-gold)}
+
+/* =========================================================
+   MARQUE PLUS VIVANTE : transitions, oiseau qui vole, sceau
+   ========================================================= */
+
+/* Transitions de page (fondu discret) */
+@media (prefers-reduced-motion:no-preference){
+  body{animation:ptIn .6s ease}
+  @keyframes ptIn{from{opacity:0}to{opacity:1}}
+}
+.page-fade{position:fixed;inset:0;z-index:9998;background:var(--ivoire);opacity:0;pointer-events:none;transition:opacity .42s ease}
+.page-fade.show{opacity:1;pointer-events:all}
+
+/* Oiseau qui vole à l'entrée de certaines sections */
+.flybird{display:block;width:46px;margin:0 auto .4rem;opacity:0}
+.flybird img{width:100%;display:block}
+@media (prefers-reduced-motion:no-preference){
+  .flybird.fly img{animation:flyIn 1.25s cubic-bezier(.16,.8,.24,1) forwards}
+  .flybird.fly{opacity:1}
+  @keyframes flyIn{
+    0%{opacity:0;transform:translate(-70px,26px) rotate(-16deg) scale(.78)}
+    55%{opacity:1;transform:translate(6px,-6px) rotate(4deg) scale(1.02)}
+    100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+  }
+}
+@media (prefers-reduced-motion:reduce){ .flybird{opacity:1} }
+
+/* Sceau de cire (badge) */
+.wax{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 34% 28%,var(--champagne-clair),var(--champagne) 58%,var(--bronze));
+  box-shadow:0 10px 22px -10px rgba(74,57,46,.55),inset 0 2px 8px rgba(255,255,255,.45),inset 0 -3px 8px rgba(74,57,46,.25)}
+.wax img{width:56%;filter:brightness(0) invert(1);opacity:.92}
